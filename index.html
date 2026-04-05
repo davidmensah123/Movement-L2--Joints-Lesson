@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skeletal Joints - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .drop-zone {
+            min-height: 40px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 12px;
+            margin: 0 4px;
+            background: #f8fafc;
+            vertical-align: middle;
+            transition: all 0.2s;
+        }
+        .drop-zone.hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        .draggable {
+            cursor: move;
+            user-select: none;
+            touch-action: none;
+        }
+        .correct {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #166534;
+        }
+        .incorrect {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans leading-relaxed">
+
+    <!-- Header Section -->
+    <header class="bg-white border-b border-slate-200 py-12 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl font-extrabold text-blue-600 mb-4 uppercase tracking-tight">Joints</h1>
+            
+            <div class="mt-8 grid md:grid-cols-2 gap-6 text-left">
+                <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                    <h2 class="font-bold text-blue-800 mb-2">Learning Objectives</h2>
+                    <ul class="list-disc list-inside space-y-1 text-blue-700">
+                        <li>Describe the role of joints in movement.</li>
+                        <li>Explain forces exerted by different muscles.</li>
+                    </ul>
+                </div>
+                <div class="bg-emerald-50 p-6 rounded-2xl border border-emerald-100">
+                    <h2 class="font-bold text-emerald-800 mb-2">Key Keywords</h2>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-white px-3 py-1 rounded-full text-sm border border-emerald-200">Cartilage</span>
+                        <span class="bg-white px-3 py-1 rounded-full text-sm border border-emerald-200">Ligaments</span>
+                        <span class="bg-white px-3 py-1 rounded-full text-sm border border-emerald-200">Synovial fluid</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-12 px-6 space-y-24">
+
+        <!-- Starter Section -->
+        <section class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                <span class="bg-yellow-400 text-white w-8 h-8 flex items-center justify-center rounded-full text-sm font-black italic">!</span>
+                Starter Question
+            </h2>
+            <p class="text-lg text-slate-700">Why are joints important in the skeletal system?</p>
+            <textarea class="w-full mt-4 p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" rows="3" placeholder="Type your thoughts here..."></textarea>
+        </section>
+
+        <!-- What is a Joint? -->
+        <section class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold text-slate-800 mb-6">What is a joint?</h2>
+                <div class="space-y-4 text-slate-600 text-lg">
+                    <p>A joint is a point where <strong>two or more bones come together</strong>.</p>
+                    <p>There are about <strong>360 joints</strong> in the human body, classified into 6 different types. We will focus on the most common three:</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                            <span><strong>Fixed Joint</strong> (Skull)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                            <span><strong>Hinge Joint</strong> (Elbow & Knee)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                            <span><strong>Ball and Socket</strong> (Hip & Shoulder)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex justify-center">
+                <!-- IMPROVED SVG Illustration: Abstract Joint Concept -->
+                <svg width="240" height="240" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Bone 1 -->
+                    <path d="M100 20V60C100 70 80 75 80 85C80 95 120 95 120 85C120 75 100 70 100 60V20" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="4"/>
+                    <!-- Bone 2 -->
+                    <path d="M100 180V140C100 130 80 125 80 115C80 105 120 105 120 115C120 125 100 130 100 140V180" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="4"/>
+                    <!-- Joint Capsule Highlight -->
+                    <path d="M75 90C75 110 125 110 125 90" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 4" opacity="0.6"/>
+                    <circle cx="100" cy="100" r="12" fill="#3b82f6" fill-opacity="0.1" stroke="#3b82f6" stroke-width="2"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Joint Types Detail -->
+        <section class="space-y-12">
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Fixed Joint -->
+                <div class="bg-slate-100 p-6 rounded-2xl hover:bg-slate-200 transition">
+                    <h3 class="font-bold text-xl mb-3">Fixed Joint</h3>
+                    <p class="text-sm text-slate-600 mb-4">Found in the skull. The 22 bones (except the lower jaw) are joined together and cannot move.</p>
+                    <div class="h-32 flex items-center justify-center">
+                        <!-- IMPROVED SVG: Skull with sutures -->
+                        <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 10C30 10 20 30 20 50C20 65 25 75 35 80L35 90H65L65 80C75 75 80 65 80 50C80 30 70 10 50 10Z" fill="white" stroke="#64748b" stroke-width="3"/>
+                            <!-- Suture lines -->
+                            <path d="M50 10Q55 25 50 40T50 60" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2 1"/>
+                            <path d="M20 50Q35 45 50 50T80 50" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2 1"/>
+                            <!-- Eye sockets -->
+                            <circle cx="38" cy="55" r="8" fill="#e2e8f0"/>
+                            <circle cx="62" cy="55" r="8" fill="#e2e8f0"/>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Hinge Joint -->
+                <div class="bg-blue-100 p-6 rounded-2xl hover:bg-blue-200 transition">
+                    <h3 class="font-bold text-xl mb-3">Hinge Joint</h3>
+                    <p class="text-sm text-slate-600 mb-4">Found in the elbow and knee. Allows movement in one direction, like a door hinge.</p>
+                    <div class="h-32 flex items-center justify-center">
+                        <!-- IMPROVED SVG: Hinge Mechanism -->
+                        <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="40" y="10" width="20" height="40" rx="4" fill="white" stroke="#2563eb" stroke-width="3"/>
+                            <rect x="40" y="55" width="20" height="35" rx="4" fill="white" stroke="#2563eb" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="8" fill="#2563eb"/>
+                            <path d="M65 40A20 20 0 0 1 65 60" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Ball and Socket -->
+                <div class="bg-purple-100 p-6 rounded-2xl hover:bg-purple-200 transition">
+                    <h3 class="font-bold text-xl mb-3">Ball & Socket</h3>
+                    <p class="text-sm text-slate-600 mb-4">Found in the hip and shoulder. Allows 360° rotation for maximum mobility.</p>
+                    <div class="h-32 flex items-center justify-center">
+                        <!-- IMPROVED SVG: Ball and Socket -->
+                        <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 50A30 30 0 0 1 80 50" stroke="#9333ea" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="50" cy="55" r="20" fill="white" stroke="#9333ea" stroke-width="3"/>
+                            <rect x="45" y="75" width="10" height="20" rx="2" fill="#9333ea"/>
+                            <!-- Rotation indicator -->
+                            <path d="M30 30Q50 15 70 30" stroke="#9333ea" stroke-width="2" stroke-dasharray="3 3"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task 1: Labeling -->
+        <section class="bg-white p-8 rounded-3xl border border-slate-200">
+            <h2 class="text-2xl font-bold mb-6">Task: Hinge Joint Functions</h2>
+            <p class="mb-8 text-slate-600 italic">Drag the words to the correct function.</p>
+            
+            <div class="flex flex-wrap gap-4 mb-8 p-4 bg-slate-50 rounded-xl justify-center" id="word-bank-1">
+                <div class="draggable bg-white px-4 py-2 rounded-lg shadow-sm border border-slate-200 font-bold text-blue-600" draggable="true" data-word="Ligament">Ligament</div>
+                <div class="draggable bg-white px-4 py-2 rounded-lg shadow-sm border border-slate-200 font-bold text-blue-600" draggable="true" data-word="cartilage">cartilage</div>
+                <div class="draggable bg-white px-4 py-2 rounded-lg shadow-sm border border-slate-200 font-bold text-blue-600" draggable="true" data-word="tendon">tendon</div>
+                <div class="draggable bg-white px-4 py-2 rounded-lg shadow-sm border border-slate-200 font-bold text-blue-600" draggable="true" data-word="synovial fluid">synovial fluid</div>
+            </div>
+
+            <div class="space-y-4 max-w-lg mx-auto">
+                <div class="flex items-center justify-between gap-4 p-4 border-b border-slate-100">
+                    <span class="text-slate-700">Joins bone to bone</span>
+                    <div class="drop-zone w-40" data-answer="Ligament"></div>
+                </div>
+                <div class="flex items-center justify-between gap-4 p-4 border-b border-slate-100">
+                    <span class="text-slate-700">Protect bones from abrasion</span>
+                    <div class="drop-zone w-40" data-answer="cartilage"></div>
+                </div>
+                <div class="flex items-center justify-between gap-4 p-4 border-b border-slate-100">
+                    <span class="text-slate-700">Lubricates the joints</span>
+                    <div class="drop-zone w-40" data-answer="synovial fluid"></div>
+                </div>
+                <div class="flex items-center justify-between gap-4 p-4 border-b border-slate-100">
+                    <span class="text-slate-700">Joins bones to muscles</span>
+                    <div class="drop-zone w-40" data-answer="tendon"></div>
+                </div>
+            </div>
+            <div class="mt-8 text-center">
+                <button onclick="checkTask1()" class="bg-blue-600 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-700 transition transform hover:scale-105 active:scale-95 shadow-lg shadow-blue-200">Check Answers</button>
+            </div>
+        </section>
+
+        <!-- Synovial Joint Section -->
+        <section class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="bg-slate-50 p-6 rounded-3xl">
+                <!-- IMPROVED SVG Anatomy Drawing of Knee -->
+                <svg width="100%" height="350" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Femur (Upper Bone) -->
+                    <path d="M120 20 L180 20 L180 160 C180 180 200 180 200 200 C200 220 100 220 100 200 C100 180 120 180 120 160 Z" fill="white" stroke="#94a3b8" stroke-width="3"/>
+                    
+                    <!-- Tibia (Lower Bone) -->
+                    <path d="M110 380 L190 380 L190 260 C190 240 210 240 210 230 C210 210 90 210 90 230 C90 240 110 240 110 260 Z" fill="white" stroke="#94a3b8" stroke-width="3"/>
+                    
+                    <!-- Cartilage lining -->
+                    <path d="M110 215 C110 225 190 225 190 215" fill="none" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M110 225 C110 215 190 215 190 225" fill="none" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+                    
+                    <!-- Patella (Knee Cap) -->
+                    <path d="M85 180 Q70 200 85 220 Q100 200 85 180" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+                    
+                    <!-- Synovial Cavity/Fluid -->
+                    <ellipse cx="150" cy="220" rx="35" ry="8" fill="#3b82f6" fill-opacity="0.2"/>
+                    
+                    <!-- Ligaments (Side) -->
+                    <path d="M195 180 L195 240" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+                    
+                    <!-- Muscle/Tendon indication -->
+                    <path d="M140 20 L140 100" stroke="#ef4444" stroke-width="12" opacity="0.3" stroke-linecap="round"/>
+                    <path d="M140 100 L140 180" stroke="#94a3b8" stroke-width="4" stroke-dasharray="4 2"/>
+
+                    <!-- Labels -->
+                    <text x="210" y="80" font-family="sans-serif" font-size="12" fill="#64748b" font-weight="bold">Femur</text>
+                    <text x="220" y="340" font-family="sans-serif" font-size="12" fill="#64748b" font-weight="bold">Tibia</text>
+                    <text x="35" y="205" font-family="sans-serif" font-size="10" fill="#475569" font-weight="bold">Patella</text>
+                    
+                    <line x1="165" y1="220" x2="230" y2="220" stroke="#cbd5e1" stroke-dasharray="2" />
+                    <text x="235" y="224" font-family="sans-serif" font-size="10" font-weight="bold" fill="#3b82f6">Synovial Fluid</text>
+                </svg>
+            </div>
+            <div class="space-y-6">
+                <h2 class="text-3xl font-bold">Synovial Joints</h2>
+                <p class="text-lg text-slate-600">The hip, shoulder, knee and elbow joints are <strong>synovial joints</strong>. They contain a liquid known as <strong>synovial fluid</strong> which allows for easy movement.</p>
+                <div class="bg-blue-600 p-6 rounded-2xl text-white">
+                    <h4 class="font-bold mb-2">Did you know?</h4>
+                    <p class="text-sm opacity-90">Synovial fluid acts like oil on a bike wheel. It reduces friction and stops the bone from wearing away.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task 2: Passage Fill -->
+        <section class="bg-white p-10 rounded-3xl shadow-lg border border-slate-100">
+            <h2 class="text-2xl font-bold mb-8">Task: Explain the Knee Joint</h2>
+            <div class="text-lg leading-loose text-slate-700" id="passage-container">
+                Bones at the knee joint are lined with <span class="drop-zone w-32" data-answer="cartilage"></span> at the surfaces which move against each other. This <span class="drop-zone w-32" data-answer="cartilage"></span> is very tough and <span class="drop-zone w-32" data-answer="smooth"></span>, which reduces friction. 
+                Additionally, the synovial fluid acts like oil on a bike wheel, and also reduces <span class="drop-zone w-32" data-answer="friction"></span>. This stops the bone from <span class="drop-zone w-32" data-answer="wearing"></span> away. The joint is held together by elastic <span class="drop-zone w-32" data-answer="ligaments"></span> so that it is strong but flexible. 
+                Crossing the joint are <span class="drop-zone w-32" data-answer="tendons"></span>. They <span class="drop-zone w-32" data-answer="attach"></span> muscle to bone. When a muscle contracts it is able to pull on a bone. Without a tendon, no <span class="drop-zone w-32" data-answer="pull"></span> force would reach a bone!
+            </div>
+            
+            <div class="flex flex-wrap gap-3 mt-10 p-4 bg-blue-50 rounded-2xl justify-center" id="word-bank-2">
+                <div class="draggable bg-white px-4 py-1 rounded-lg border border-blue-200 text-sm font-bold text-blue-800" draggable="true" data-word="ligaments">ligaments</div>
+                <div class="draggable bg-white px-4 py-1 rounded-lg border border-blue-200 text-sm font-bold text-blue-800" draggable="true" data-word="pull">pull</div>
+                <div class="draggable bg-white px-4 py-1 rounded-lg border border-blue-200 text-sm font-bold text-blue-800" draggable="true" data-word="cartilage">cartilage</div>
+                <div class="draggable bg-white px-4 py-1 rounded-lg border border-blue-200 text-sm font-bold text-blue-800" draggable="true" data-word="friction">friction</div>
+                <div class="draggable bg-white px-4 py-1 rounded-lg border border-blue-200 text-sm font-bold text-blue-800" draggable="true" data-word="smooth">smooth</div>
+                <div class="draggable bg-white px-4 py-1 rounded-lg border border-blue-200 text-sm font-bold text-blue-800" draggable="true" data-word="wearing">wearing</div>
+                <div class="draggable bg-white px-4 py-1 rounded-lg border border-blue-200 text-sm font-bold text-blue-800" draggable="true" data-word="tendons">tendons</div>
+                <div class="draggable bg-white px-4 py-1 rounded-lg border border-blue-200 text-sm font-bold text-blue-800" draggable="true" data-word="attach">attach</div>
+            </div>
+            <div class="mt-8 text-center">
+                <button onclick="checkTask2()" class="bg-emerald-600 text-white px-8 py-3 rounded-full font-bold hover:bg-emerald-700 transition transform hover:scale-105 active:scale-95 shadow-lg shadow-emerald-200">Validate Knowledge</button>
+            </div>
+        </section>
+
+        <!-- Plenary Section -->
+        <section class="pb-24">
+            <h2 class="text-4xl font-extrabold text-center mb-12">Plenary Matching</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Terms -->
+                <div class="space-y-4" id="plenary-terms">
+                    <div class="plenary-item bg-white p-4 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-500 transition font-bold" data-id="1">Joint</div>
+                    <div class="plenary-item bg-white p-4 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-500 transition font-bold" data-id="2">Hinge joint</div>
+                    <div class="plenary-item bg-white p-4 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-500 transition font-bold" data-id="3">Ligament</div>
+                    <div class="plenary-item bg-white p-4 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-500 transition font-bold" data-id="4">Synovial fluid</div>
+                    <div class="plenary-item bg-white p-4 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-500 transition font-bold" data-id="5">Cartilage</div>
+                    <div class="plenary-item bg-white p-4 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-500 transition font-bold" data-id="6">Tendon</div>
+                    <div class="plenary-item bg-white p-4 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-500 transition font-bold" data-id="7">Ball and socket joint</div>
+                </div>
+                <!-- Descriptions -->
+                <div class="space-y-4" id="plenary-descriptions">
+                    <div class="plenary-target bg-slate-100 p-4 rounded-xl border border-transparent min-h-[56px] text-sm" data-match="1">A point where two bones join</div>
+                    <div class="plenary-target bg-slate-100 p-4 rounded-xl border border-transparent min-h-[56px] text-sm" data-match="3">Connects bone to bone</div>
+                    <div class="plenary-target bg-slate-100 p-4 rounded-xl border border-transparent min-h-[56px] text-sm" data-match="6">Connects bones to muscles</div>
+                    <div class="plenary-target bg-slate-100 p-4 rounded-xl border border-transparent min-h-[56px] text-sm" data-match="4">A liquid that prevents friction at the joints</div>
+                    <div class="plenary-target bg-slate-100 p-4 rounded-xl border border-transparent min-h-[56px] text-sm" data-match="5">Smooth tissue at the end of bones to prevent wear and tear</div>
+                    <div class="plenary-target bg-slate-100 p-4 rounded-xl border border-transparent min-h-[56px] text-sm" data-match="2">Allows movement in one direction (elbow/knee)</div>
+                    <div class="plenary-target bg-slate-100 p-4 rounded-xl border border-transparent min-h-[56px] text-sm" data-match="7">Allow movement in 360° (hip/shoulder)</div>
+                </div>
+            </div>
+            <div class="mt-12 text-center text-slate-500 font-medium">Click a term, then click its description to match.</div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 px-6 text-center">
+        <p>© 2024 Interactive Learning</p>
+    </footer>
+
+    <script>
+        // --- Drag and Drop Logic ---
+        let draggedElement = null;
+
+        document.addEventListener('dragstart', (e) => {
+            if (e.target.classList.contains('draggable')) {
+                draggedElement = e.target;
+                e.target.style.opacity = '0.5';
+            }
+        });
+
+        document.addEventListener('dragend', (e) => {
+            if (e.target.classList.contains('draggable')) {
+                e.target.style.opacity = '1';
+            }
+        });
+
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            zone.addEventListener('dragover', (e) => e.preventDefault());
+            zone.addEventListener('dragenter', (e) => zone.classList.add('hover'));
+            zone.addEventListener('dragleave', (e) => zone.classList.remove('hover'));
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zone.classList.remove('hover');
+                if (draggedElement) {
+                    zone.textContent = draggedElement.dataset.word;
+                    zone.classList.remove('correct', 'incorrect');
+                }
+            });
+        });
+
+        function checkTask1() {
+            document.querySelectorAll('#word-bank-1 ~ .space-y-4 .drop-zone').forEach(zone => {
+                if (zone.textContent.trim().toLowerCase() === zone.dataset.answer.toLowerCase()) {
+                    zone.classList.add('correct');
+                } else {
+                    zone.classList.add('incorrect');
+                }
+            });
+        }
+
+        function checkTask2() {
+            document.querySelectorAll('#passage-container .drop-zone').forEach(zone => {
+                if (zone.textContent.trim().toLowerCase() === zone.dataset.answer.toLowerCase()) {
+                    zone.classList.add('correct');
+                } else {
+                    zone.classList.add('incorrect');
+                }
+            });
+        }
+
+        // --- Plenary Matching Logic ---
+        let selectedTerm = null;
+
+        document.querySelectorAll('.plenary-item').forEach(item => {
+            item.addEventListener('click', () => {
+                if (item.classList.contains('bg-emerald-500')) return; // Already matched
+                
+                document.querySelectorAll('.plenary-item').forEach(i => i.classList.remove('ring-4', 'ring-blue-400', 'border-blue-500'));
+                item.classList.add('ring-4', 'ring-blue-400', 'border-blue-500');
+                selectedTerm = item;
+            });
+        });
+
+        document.querySelectorAll('.plenary-target').forEach(target => {
+            target.addEventListener('click', () => {
+                if (!selectedTerm || target.classList.contains('bg-emerald-100')) return;
+
+                if (selectedTerm.dataset.id === target.dataset.match) {
+                    // Success
+                    target.classList.remove('bg-slate-100');
+                    target.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+                    selectedTerm.classList.remove('bg-white', 'ring-4', 'ring-blue-400', 'border-blue-500');
+                    selectedTerm.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+                    selectedTerm = null;
+                } else {
+                    // Fail
+                    target.classList.add('shake', 'border-red-500');
+                    setTimeout(() => target.classList.remove('shake', 'border-red-500'), 500);
+                }
+            });
+        });
+
+    </script>
+
+    <style>
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .shake { animation: shake 0.2s ease-in-out 0s 2; }
+    </style>
+
+</body>
+</html>
